@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit sign-in</title>
+<body style="font:18px system-ui;background:#0a0f2c;color:#e8edff;padding:24px">
+<h1>Orbit</h1>
+<p id="msg">This is the sign-in return page for Orbit.</p>
+<textarea id="code" rows="6" style="width:100%" readonly hidden></textarea>
+<script>
+const c=new URLSearchParams(location.search).get('code');
+if(c){msg.textContent='Copy this code and paste it into the terminal:';code.value=c;code.hidden=false;code.onclick=()=>code.select()}
+</script>
