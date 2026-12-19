@@ -83,7 +83,7 @@ const GAMES=[
 {name:'Paper.io 2',file:'paper-io-2.htm',category:'action',icon:'🟦',desc:'Claim territory and protect your trail.'},
 {name:'Stack',file:'stack.html',category:'casual',icon:'🧱',desc:'Stack moving blocks as high as you can.'}
 ];
-const BASE='https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/';
+const BASE='./games/';
 function renderGames(){
  const q=($('gameSearch').value||'').toLowerCase(),cat=$('gameCategory').value;
  const list=GAMES.filter(g=>(cat==='all'||g.category===cat)&&(g.name+' '+g.desc).toLowerCase().includes(q));
