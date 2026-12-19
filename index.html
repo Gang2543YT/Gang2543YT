@@ -41,6 +41,19 @@
 .service-box summary{cursor:pointer;font-weight:700}.char-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #20334c;margin-top:8px}
 .char-row small{display:block;color:var(--muted);overflow-wrap:anywhere}.char-actions{display:flex;gap:5px;flex-wrap:wrap}.char-actions button{font-size:11px;padding:6px 8px}
 @media(max-width:650px){.device-grid{grid-template-columns:1fr 1fr}.char-row{grid-template-columns:1fr}}
+
+/* Home Assistant-inspired control center */
+.ha-shell{background:#111b2b;border:1px solid #29384c;padding:clamp(15px,2.4vw,26px);box-shadow:0 16px 45px #0004}
+.ha-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.ha-top h2{font-size:clamp(25px,4vw,34px);margin:3px 0;letter-spacing:-.04em}.ha-top p{margin:0;color:#a5b5ca;font-size:13px}
+.ha-top-actions{display:flex;align-items:center;gap:8px}.ha-chip,.ha-tag{font-size:11px;color:#b9c8d9;background:#1b2a3e;border:1px solid #35465e;border-radius:999px;padding:7px 10px}.ha-dot{display:inline-block;width:7px;height:7px;background:#69d5a2;border-radius:50%;margin-right:6px}
+.ha-icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid #3a4b63;background:#1c2b40;font-size:20px}
+.ha-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:25px}.ha-summary>div{display:flex;align-items:center;gap:12px;padding:13px;border-radius:13px;background:#19273a;border:1px solid #2b3d54}.ha-summary-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#263c56;color:#a9d7f4;font-size:20px}.ha-summary strong{display:block;font-size:21px;line-height:1.2}.ha-summary small{font-size:11px;color:#9eafc5}
+.ha-section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:23px 0 11px}.ha-section-head h3{font-size:16px;margin:0}.ha-section-head p{font-size:11px;color:#96a9c0;margin:2px 0 0}.ha-text-btn{border:0;background:transparent;color:#8bc9f3;font-weight:700;font-size:12px;padding:7px}
+.ha-rooms{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}.ha-room{flex:0 0 auto;min-width:110px;border:1px solid #35465d;background:#19283b;color:#c4d1e1;padding:11px 13px;border-radius:13px;text-align:left}.ha-room span{display:block;font-size:20px;margin-bottom:3px}.ha-room small{display:block;color:#98abc2;font-size:10px}.ha-room.active{background:#23415c;border-color:#72b9e8;box-shadow:inset 0 0 0 1px #72b9e855}.ha-device-tools{display:flex;gap:7px;width:min(100%,360px)}.ha-device-tools .field{padding:8px 10px;font-size:12px}
+.ha-device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ha-device{background:#1a293d;border:1px solid #30445d;border-radius:15px;padding:14px;min-width:0;position:relative}.ha-device-top{display:flex;justify-content:space-between;align-items:start;gap:8px}.ha-device-ico{width:40px;height:40px;border-radius:12px;background:#263b54;display:grid;place-items:center;font-size:22px}.ha-device-state{font-size:10px;color:#a2b3c8}.ha-device h4{margin:11px 0 2px;font-size:14px}.ha-device p{margin:0;color:#96a9c0;font-size:11px}.ha-device-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}.ha-switch{width:43px;height:25px;border:0;border-radius:99px;background:#46566b;padding:3px;transition:.2s}.ha-switch:after{content:"";display:block;width:19px;height:19px;border-radius:50%;background:#e4edf7;transition:.2s}.ha-switch.on{background:#3d9b83}.ha-switch.on:after{transform:translateX(18px);background:white}.ha-device.on{border-color:#477e78}.ha-device.on .ha-device-ico{background:#214c4b}.ha-device .ha-range{width:100%;accent-color:#76c7b3;margin-top:12px}.ha-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.ha-scene{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:13px;border:1px solid #34465e;background:#1a293d;color:#e4edf8}.ha-scene span{font-size:22px}.ha-scene strong{font-size:12px;display:block}.ha-scene small{font-size:10px;color:#9eb0c5}.ha-scene:active{transform:scale(.98)}
+.ha-integrations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ha-integration{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #30435b;background:#19283b;border-radius:12px;min-width:0}.ha-integration>span:first-child{font-size:21px;width:30px;text-align:center}.ha-integration div{min-width:0;flex:1}.ha-integration strong{display:block;font-size:12px}.ha-integration small{display:block;font-size:10px;color:#9eafc5;overflow-wrap:anywhere}.ha-mini-btn{background:#273e57;border:1px solid #46617e;border-radius:8px;padding:6px 9px;font-size:10px}.ha-advanced{margin-top:16px;border:1px solid #30435b;border-radius:12px;padding:12px;background:#172538}.ha-advanced summary{cursor:pointer;font-weight:700;font-size:13px}.ha-advanced label{display:block;margin:10px 0 4px}.ha-bt-status{display:flex;gap:10px;align-items:center;margin:10px 0}.ha-disclaimer{font-size:10px;color:#859bb5;border-top:1px solid #304158;padding-top:13px;margin-top:18px}
+@media(max-width:750px){.ha-device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ha-scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.ha-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ha-top{align-items:flex-start}.ha-chip{display:none}.ha-device-tools{width:100%}.ha-section-head{align-items:flex-start;flex-direction:column}.ha-device-tools .field{min-width:0}.ha-integrations{grid-template-columns:1fr}.ha-device-grid{gap:8px}.ha-device{padding:11px}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar">
@@ -65,25 +78,37 @@
   </article>
   
 
-  <article class="card full" id="smartHome">
-   <div class="card-head"><div><h2>⌁ Smart Home</h2><p class="tiny">A customizable browser-based device control center.</p></div><span class="pill">Experimental</span></div>
-   <div class="smart-hero"><div><h3>Connect nearby Bluetooth devices</h3><p>Choose a device using your browser's Bluetooth permission prompt. No companion app or Home Assistant required.</p></div><div class="smart-actions"><button class="btn good" id="btConnect">＋ Add Bluetooth device</button><button class="btn secondary" id="btDisconnect" disabled>Disconnect</button></div><div style="width:100%;max-width:520px"><label class="tiny" for="btOptional">Optional custom GATT service UUIDs (advanced, comma-separated)</label><input class="field" id="btOptional" placeholder="e.g. 0000xxxx-0000-1000-8000-00805f9b34fb"></div></div>
-   <div class="card-head"><strong>Bluetooth connection</strong><span class="smart-status off" id="btStatus">Not connected</span></div>
-   <div id="btDevice" class="device-tile"><span class="device-icon">ᛒ</span><strong>No Bluetooth device selected</strong><p>Tap “Add Bluetooth device” and select a compatible BLE device. The browser will only show devices that it is allowed to access.</p></div>
-   <div class="card-head" style="margin-top:18px"><strong>Device services and controls</strong><span class="tiny" id="btServiceCount">Waiting for a device</span></div>
-   <div id="btServices" class="service-list"><p class="tiny">After connecting, supported GATT services and characteristics will appear here. You can read values, subscribe to notifications, and write values when the device exposes those operations.</p></div>
-   <div class="card-head" style="margin-top:20px"><strong>Other device categories</strong><span class="tiny">Integration support varies</span></div>
-   <div class="device-grid">
-    <div class="device-tile"><span class="device-icon">📺</span><strong>Smart TVs</strong><p>TV control requires a brand-supported local API, pairing flow, or vendor bridge. A normal website cannot discover/control every TV automatically.</p></div>
-    <div class="device-tile"><span class="device-icon">💡</span><strong>Wi-Fi / RGB lights</strong><p>Some lights expose local HTTP or WebSocket APIs. Add brand-specific integrations as their protocol becomes known.</p></div>
-    <div class="device-tile"><span class="device-icon">🔌</span><strong>Plugs & appliances</strong><p>Network-connected devices need a compatible API or hub. Browser-only universal control is not available.</p></div>
-    <div class="device-tile"><span class="device-icon">🔊</span><strong>Speakers & media</strong><p>Control depends on supported Bluetooth audio or a device-specific network interface.</p></div>
-    <div class="device-tile"><span class="device-icon">📡</span><strong>IR devices</strong><p>Infrared requires hardware with an IR transmitter; ordinary Android phones and browsers cannot transmit IR by themselves.</p></div>
-    <div class="device-tile"><span class="device-icon">⚙️</span><strong>Custom integrations</strong><p>We can add more device protocols over time without changing the overall dashboard.</p></div>
+  <article class="card full ha-shell" id="smartHome">
+   <div class="ha-top"><div><div class="eyebrow">HOME CONTROL / OVERVIEW</div><h2>My Home</h2><p id="haGreeting">Your home at a glance.</p></div><div class="ha-top-actions"><span class="ha-chip"><i class="ha-dot"></i> Local dashboard</span><button class="ha-icon-btn" id="haAddDevice" title="Add a device">＋</button><button class="ha-icon-btn" id="haCustomize" title="Customize dashboard">⚙</button></div></div>
+   <div class="ha-summary">
+    <div><span class="ha-summary-icon">⌂</span><div><strong id="haDeviceCount">0</strong><small>Devices</small></div></div>
+    <div><span class="ha-summary-icon">◉</span><div><strong id="haActiveCount">0</strong><small>Turned on</small></div></div>
+    <div><span class="ha-summary-icon">▦</span><div><strong id="haRoomCount">4</strong><small>Areas</small></div></div>
+    <div><span class="ha-summary-icon">ϟ</span><div><strong id="haAutomationCount">0</strong><small>Automations</small></div></div>
    </div>
-   <p class="tiny" style="margin-top:14px">Bluetooth note: Web Bluetooth works only in supported browsers on secure pages (HTTPS or localhost), and primarily with Bluetooth Low Energy (GATT). It does not provide unrestricted Bluetooth scanning or universal TV/LED control.</p>
+   <div class="ha-section-head"><div><h3>Areas</h3><p>Choose a room to view its devices.</p></div><button class="ha-text-btn" id="haAddRoom">＋ Add area</button></div>
+   <div class="ha-rooms" id="haRooms"></div>
+   <div class="ha-section-head"><div><h3 id="haDevicesTitle">All devices</h3><p id="haDevicesSub">Control your connected devices.</p></div><div class="ha-device-tools"><input class="field" id="haSearch" placeholder="Search devices…" aria-label="Search devices"><select class="field" id="haTypeFilter"><option value="all">All types</option><option value="light">Lights</option><option value="tv">TVs</option><option value="plug">Plugs</option><option value="speaker">Speakers</option><option value="sensor">Sensors</option></select></div></div>
+   <div class="ha-device-grid" id="haDevices"></div>
+   <div class="ha-section-head"><div><h3>Scenes</h3><p>Run a group of actions with one tap.</p></div><button class="ha-text-btn" id="haAddScene">＋ Create scene</button></div>
+   <div class="ha-scenes" id="haScenes"></div>
+   <div class="ha-section-head"><div><h3>Integrations</h3><p>Connect protocols and services supported by your browser.</p></div></div>
+   <div class="ha-integrations">
+    <div class="ha-integration"><span>ᛒ</span><div><strong>Bluetooth LE</strong><small id="haBtSummary">Browser permission required · compatible BLE devices</small></div><button class="ha-mini-btn" id="haBluetoothOpen">Configure</button></div>
+    <div class="ha-integration"><span>📺</span><div><strong>Smart TVs</strong><small>Brand-specific local APIs and pairing required</small></div><span class="ha-tag">Not configured</span></div>
+    <div class="ha-integration"><span>💡</span><div><strong>Wi-Fi lights</strong><small>Local device API or manufacturer bridge required</small></div><span class="ha-tag">Not configured</span></div>
+    <div class="ha-integration"><span>⌁</span><div><strong>Custom integrations</strong><small>Add device definitions and control adapters over time</small></div><span class="ha-tag">Extensible</span></div>
+   </div>
+   <details class="ha-advanced"><summary>Bluetooth LE device connection</summary>
+    <p class="tiny">Works with supported BLE GATT devices in compatible browsers on HTTPS. This is not universal Bluetooth pairing and does not control every TV or light.</p>
+    <div class="smart-actions"><button class="btn good" id="btConnect">＋ Choose Bluetooth device</button><button class="btn secondary" id="btDisconnect" disabled>Disconnect</button></div>
+    <label class="tiny" for="btOptional">Optional GATT service UUIDs (comma-separated)</label><input class="field" id="btOptional" placeholder="0000xxxx-0000-1000-8000-00805f9b34fb">
+    <div class="ha-bt-status"><span class="smart-status off" id="btStatus">Not connected</span><span class="tiny" id="btServiceCount">No device selected</span></div>
+    <div id="btDevice" class="device-tile"><strong>No Bluetooth device selected</strong><p>Select a compatible BLE device to inspect its available GATT controls.</p></div><div id="btServices" class="service-list"><p class="tiny">Bluetooth services and characteristics will appear here after connecting.</p></div>
+   </details>
+   <div class="ha-disclaimer">Dashboard controls and scenes are saved locally in this browser. Demo devices are illustrative until a compatible device integration is configured. No commands are sent to real TVs, lights, or plugs by these demo cards.</div>
   </article>
-\n  <article class="card full" id="games">
+  <article class="card full" id="games">
    <div class="card-head"><div><h2>🎮 Game library</h2><p class="tiny">Free HTML games from the Offline HTML Games Pack. Tap a game to play.</p></div><span class="pill">10 games · Free</span></div>
    <div class="game-tools"><input class="field" id="gameSearch" type="search" placeholder="Search games…" aria-label="Search games"><select class="field" id="gameCategory" aria-label="Filter games"><option value="all">All games</option><option value="arcade">Arcade</option><option value="puzzle">Puzzle</option><option value="action">Action</option><option value="casual">Casual</option></select></div>
    <div class="games-grid" id="gamesGrid"></div>
@@ -143,7 +168,46 @@ $('aiUrl').value=localStorage.getItem('silentplays_ai_url')||'';$('aiModel').val
 $('mediaFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),v=$('mediaPreview');v.innerHTML='';const el=document.createElement(f.type.startsWith('video/')?'video':'img');el.className='preview';if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true}else el.alt='Selected media preview';el.src=url;v.append(el)};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x===b));$('sidebar').classList.remove('open')});$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
 
-/* Browser Bluetooth Low Energy controller */
+
+/* Local dashboard configuration: demo cards are not physical-device integrations */
+const haDefaultDevices=[
+{id:'lamp1',name:'Ceiling light',type:'light',room:'Living room',icon:'💡',on:true,detail:'Demo control · brightness',level:72},
+{id:'lamp2',name:'Desk lamp',type:'light',room:'Bedroom',icon:'🛋️',on:false,detail:'Demo control · brightness',level:45},
+{id:'tv1',name:'Smart TV',type:'tv',room:'Living room',icon:'📺',on:false,detail:'Integration required'},
+{id:'plug1',name:'Desk outlet',type:'plug',room:'Bedroom',icon:'🔌',on:true,detail:'Integration required'},
+{id:'speaker1',name:'Bluetooth speaker',type:'speaker',room:'Office',icon:'🔊',on:false,detail:'Integration required'},
+{id:'sensor1',name:'Room temperature',type:'sensor',room:'Living room',icon:'🌡️',on:false,detail:'Demo sensor · 22.4 °C'}
+];
+const haRooms=[{name:'All',icon:'⌂'},{name:'Living room',icon:'🛋️'},{name:'Bedroom',icon:'🛏️'},{name:'Office',icon:'💻'},{name:'Kitchen',icon:'🍽️'}];
+let haDevices=JSON.parse(localStorage.getItem('silentplays_ha_devices')||'null')||haDefaultDevices;
+let haSelectedRoom='All';
+let haScenes=JSON.parse(localStorage.getItem('silentplays_ha_scenes')||'null')||[{name:'Movie time',icon:'🎬',desc:'Lights down · TV on',action:'movie'},{name:'Goodnight',icon:'🌙',desc:'Turn off demo lights',action:'night'},{name:'Bright mode',icon:'☀️',desc:'Turn on demo lights',action:'bright'},{name:'Everything off',icon:'⏻',desc:'Switch off demo devices',action:'off'}];
+function haSave(){localStorage.setItem('silentplays_ha_devices',JSON.stringify(haDevices));localStorage.setItem('silentplays_ha_scenes',JSON.stringify(haScenes))}
+function haRender(){
+ const active=haDevices.filter(d=>d.on).length;
+ $('haDeviceCount').textContent=haDevices.length;$('haActiveCount').textContent=active;$('haRoomCount').textContent=haRooms.length-1;$('haAutomationCount').textContent=haScenes.length;
+ $('haRooms').innerHTML=haRooms.map(r=>{const count=r.name==='All'?haDevices.length:haDevices.filter(d=>d.room===r.name).length;return '<button class="ha-room '+(haSelectedRoom===r.name?'active':'')+'" data-room="'+r.name+'"><span>'+r.icon+'</span>'+r.name+'<small>'+count+' devices</small></button>'}).join('');
+ const q=$('haSearch').value.toLowerCase(),type=$('haTypeFilter').value;
+ const list=haDevices.filter(d=>(haSelectedRoom==='All'||d.room===haSelectedRoom)&&(type==='all'||d.type===type)&&(d.name+' '+d.room).toLowerCase().includes(q));
+ $('haDevicesTitle').textContent=haSelectedRoom==='All'?'All devices':haSelectedRoom;
+ $('haDevicesSub').textContent=list.length+' device(s) shown';
+ $('haDevices').innerHTML=list.map(d=>'<div class="ha-device '+(d.on?'on':'')+'"><div class="ha-device-top"><span class="ha-device-ico">'+d.icon+'</span><span class="ha-device-state">'+(d.type==='sensor'?'Sensor':d.on?'On':'Off')+'</span></div><h4>'+haEscape(d.name)+'</h4><p>'+haEscape(d.room)+' · '+haEscape(d.detail||d.type)+'</p>'+(d.type==='light'?'<input class="ha-range" aria-label="Brightness for '+haEscape(d.name)+'" type="range" min="1" max="100" value="'+(d.level||50)+'" data-level="'+d.id+'">':'')+'<div class="ha-device-bottom"><span class="tiny">'+(d.type==='sensor'?'22.4 °C':d.on?'Active':'Inactive')+'</span>'+(d.type==='sensor'?'<span class="ha-tag">Read only</span>':'<button class="ha-switch '+(d.on?'on':'')+'" role="switch" aria-checked="'+d.on+'" aria-label="Toggle '+haEscape(d.name)+'" data-toggle="'+d.id+'"></button>')+'</div></div>').join('')||'<p class="tiny">No devices in this view. Add a device to get started.</p>';
+ $('haScenes').innerHTML=haScenes.map((sc,i)=>'<button class="ha-scene" data-scene="'+i+'"><span>'+sc.icon+'</span><div><strong>'+haEscape(sc.name)+'</strong><small>'+haEscape(sc.desc)+'</small></div></button>').join('');
+}
+function haEscape(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('haRooms').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b){haSelectedRoom=b.dataset.room;haRender()}});
+$('haDevices').addEventListener('click',e=>{const b=e.target.closest('[data-toggle]');if(!b)return;const d=haDevices.find(x=>x.id===b.dataset.toggle);if(d){d.on=!d.on;haSave();haRender()}});
+$('haDevices').addEventListener('input',e=>{const id=e.target.dataset.level;if(!id)return;const d=haDevices.find(x=>x.id===id);if(d){d.level=Number(e.target.value);haSave()}});
+$('haSearch').addEventListener('input',haRender);$('haTypeFilter').addEventListener('change',haRender);
+$('haAddDevice').onclick=()=>{const name=prompt('Name this device (for example, Bedroom LED strip):');if(!name?.trim())return;const room=prompt('Which area? Living room, Bedroom, Office, or Kitchen','Living room')||'Living room';const kind=prompt('Device type: light, tv, plug, speaker, or sensor','light')||'light';const icons={light:'💡',tv:'📺',plug:'🔌',speaker:'🔊',sensor:'🌡️'};const type=icons[kind.toLowerCase()]?kind.toLowerCase():'light';haDevices.push({id:'custom-'+Date.now(),name:name.trim(),room:room.trim(),type,icon:icons[type],on:false,detail:'Custom device · integration not configured',level:50});haSave();haRender()};
+$('haAddRoom').onclick=()=>{const name=prompt('Name the new area:');if(!name?.trim())return;haRooms.push({name:name.trim(),icon:'⌂'});haSelectedRoom=name.trim();haRender()};
+$('haAddScene').onclick=()=>{const name=prompt('Name your scene:');if(!name?.trim())return;const desc=prompt('Short description:','Custom device scene')||'Custom scene';haScenes.push({name:name.trim(),icon:'✨',desc,action:'custom'});haSave();haRender()};
+$('haScenes').addEventListener('click',e=>{const b=e.target.closest('[data-scene]');if(!b)return;const sc=haScenes[Number(b.dataset.scene)];if(!sc)return;if(sc.action==='off')haDevices.forEach(d=>{if(d.type!=='sensor')d.on=false});else if(sc.action==='bright')haDevices.forEach(d=>{if(d.type==='light'){d.on=true;d.level=100}});else if(sc.action==='night')haDevices.forEach(d=>{if(d.type==='light')d.on=false});else if(sc.action==='movie')haDevices.forEach(d=>{if(d.type==='light'){d.on=true;d.level=18}else if(d.type==='tv')d.on=true});haSave();haRender();alert('Scene applied to the local demo dashboard. No physical device commands were sent.')});
+$('haCustomize').onclick=()=>{const title=prompt('Customize your home dashboard title:','My Home');if(title?.trim()){$('haGreeting').textContent=title.trim()+' · Your personal smart home.';localStorage.setItem('silentplays_ha_title',title.trim())}};
+$('haBluetoothOpen').onclick=()=>{document.querySelector('.ha-advanced').open=true;document.querySelector('.ha-advanced').scrollIntoView({behavior:'smooth',block:'center'})};
+if(localStorage.getItem('silentplays_ha_title'))$('haGreeting').textContent=localStorage.getItem('silentplays_ha_title')+' · Your personal smart home.';
+haRender();
+\n/* Browser Bluetooth Low Energy controller */
 let btDevice=null,btServer=null,btDisconnectHandler=null;
 const btStatus=$('btStatus'),btServices=$('btServices');
 function setBtStatus(label,on){btStatus.textContent=label;btStatus.classList.toggle('off',!on);$('btDisconnect').disabled=!on}
@@ -183,6 +247,6 @@ async function connectBluetooth(){
 }
 $('btConnect').addEventListener('click',connectBluetooth);
 $('btDisconnect').addEventListener('click',()=>{if(btDevice?.gatt?.connected)btDevice.gatt.disconnect();btServer=null;setBtStatus('Disconnected',false)});
-if(localStorage.getItem('silentplays_last_bt_name'))$('btDevice').querySelector('p').textContent='Previously used: '+localStorage.getItem('silentplays_last_bt_name')+'. Reconnect with the button above.';
+if(localStorage.getItem('silentplays_last_bt_name')){$('btDevice').querySelector('p').textContent='Previously used: '+localStorage.getItem('silentplays_last_bt_name')+'. Reconnect with the button above.';$('haBtSummary').textContent='Last selected: '+localStorage.getItem('silentplays_last_bt_name')+' · Reconnect when needed';}
 \nrenderGames();addBubble('Welcome to your game hub. Browse the free games below, or ask me for help.');
 </script></body></html>
