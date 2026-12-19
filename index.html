@@ -67,7 +67,7 @@
 
   <article class="card full" id="smartHome">
    <div class="card-head"><div><h2>⌁ Smart Home</h2><p class="tiny">A customizable browser-based device control center.</p></div><span class="pill">Experimental</span></div>
-   <div class="smart-hero"><div><h3>Connect nearby Bluetooth devices</h3><p>Choose a device using your browser's Bluetooth permission prompt. No companion app or Home Assistant required.</p></div><div class="smart-actions"><button class="btn good" id="btConnect">＋ Add Bluetooth device</button><button class="btn secondary" id="btDisconnect" disabled>Disconnect</button></div></div>
+   <div class="smart-hero"><div><h3>Connect nearby Bluetooth devices</h3><p>Choose a device using your browser's Bluetooth permission prompt. No companion app or Home Assistant required.</p></div><div class="smart-actions"><button class="btn good" id="btConnect">＋ Add Bluetooth device</button><button class="btn secondary" id="btDisconnect" disabled>Disconnect</button></div><div style="width:100%;max-width:520px"><label class="tiny" for="btOptional">Optional custom GATT service UUIDs (advanced, comma-separated)</label><input class="field" id="btOptional" placeholder="e.g. 0000xxxx-0000-1000-8000-00805f9b34fb"></div></div>
    <div class="card-head"><strong>Bluetooth connection</strong><span class="smart-status off" id="btStatus">Not connected</span></div>
    <div id="btDevice" class="device-tile"><span class="device-icon">ᛒ</span><strong>No Bluetooth device selected</strong><p>Tap “Add Bluetooth device” and select a compatible BLE device. The browser will only show devices that it is allowed to access.</p></div>
    <div class="card-head" style="margin-top:18px"><strong>Device services and controls</strong><span class="tiny" id="btServiceCount">Waiting for a device</span></div>
@@ -175,7 +175,7 @@ async function refreshBtServices(){
 async function connectBluetooth(){
  if(!navigator.bluetooth){alert('Web Bluetooth is not available in this browser. Try Chrome on Android and open the site over HTTPS.');return}
  try{
-  const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['battery_service','device_information','generic_access','generic_attribute']});
+  const extra=($('btOptional').value||'').split(',').map(x=>x.trim()).filter(Boolean);const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[...new Set(['battery_service','device_information','generic_access','generic_attribute',...extra])]});
   btDevice=device;device.addEventListener('gattserverdisconnected',()=>{btServer=null;setBtStatus('Disconnected',false);$('btDevice').querySelector('p').textContent='The Bluetooth connection was closed.'});
   setBtStatus('Connecting…',false);$('btDevice').innerHTML='<span class="device-icon">ᛒ</span><strong></strong><p>Connecting…</p>';$('btDevice').querySelector('strong').textContent=device.name||'Unnamed Bluetooth device';
   btServer=await device.gatt.connect();setBtStatus('Connected',true);$('btDevice').querySelector('p').textContent='Connected. Browse the GATT services below.';localStorage.setItem('silentplays_last_bt_name',device.name||'Bluetooth device');await refreshBtServices();
