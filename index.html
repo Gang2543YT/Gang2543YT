@@ -27,11 +27,25 @@
 @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:15;left:0;top:0;width:250px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:var(--shadow)}.sidebar.open{transform:none}.mobile-menu{display:inline-flex}.stat{grid-column:span 6}.maincol,.sidecol{grid-column:1/-1}}
 @media(max-width:520px){main{padding:19px 12px 35px}.topbar{align-items:flex-start}.top-actions{gap:5px}.clockbox{display:none}.stat{padding:14px}.stat .value{font-size:24px}.card{padding:15px}.half{grid-column:1/-1}.shortcut-grid{grid-template-columns:1fr 1fr}.chat{height:260px}.bubble{max-width:95%}.topbar p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Smart home */
+.smart-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px;border:1px solid #28516a;border-radius:15px;background:linear-gradient(115deg,#102b3d,#172447 65%,#211d42);margin-bottom:14px}
+.smart-hero h3{margin:0 0 4px;font-size:17px}.smart-hero p{margin:0;color:#a8bfd8;font-size:12px}
+.smart-actions{display:flex;gap:8px;flex-wrap:wrap}.device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.device-tile{padding:13px;border:1px solid #2a405d;background:#0d1a2d;border-radius:14px;min-width:0}
+.device-tile strong{display:block;margin:5px 0}.device-tile p{font-size:11px;color:var(--muted);margin:0}
+.device-icon{font-size:22px}.smart-status{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #31536d;border-radius:999px;background:#0d2436;color:#a9e8ef;font-size:11px}
+.smart-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+.smart-status.off:before{background:#8292a8;box-shadow:none}
+.service-list{display:grid;gap:9px;margin-top:12px}.service-box{border:1px solid #2b405d;border-radius:12px;padding:12px;background:#0b1728}
+.service-box summary{cursor:pointer;font-weight:700}.char-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #20334c;margin-top:8px}
+.char-row small{display:block;color:var(--muted);overflow-wrap:anywhere}.char-actions{display:flex;gap:5px;flex-wrap:wrap}.char-actions button{font-size:11px;padding:6px 8px}
+@media(max-width:650px){.device-grid{grid-template-columns:1fr 1fr}.char-row{grid-template-columns:1fr}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="logo">S</div><div><strong>SILENTPLAYS</strong><small>Personal command center</small></div></div>
- <div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active" data-go="overview"><b>⌂</b> Overview</button><button data-go="assistant"><b>✧</b> AI assistant</button><button data-go="games"><b>🎮</b> Game library</button><button data-go="media"><b>▧</b> Media studio</button></nav></div>
+ <div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active" data-go="overview"><b>⌂</b> Overview</button><button data-go="assistant"><b>✧</b> AI assistant</button><button data-go="games"><b>🎮</b> Game library</button><button data-go="smartHome"><b>⌁</b> Smart Home</button><button data-go="media"><b>▧</b> Media studio</button></nav></div>
  <div><div class="nav-label">PREFERENCES</div><nav class="nav"><button data-go="settings"><b>⚙</b> Settings</button></nav></div>
  <div class="side-bottom"><div><span class="status-dot"></span><strong style="font-size:12px">LOCAL DASHBOARD</strong></div><small>Your notes and tasks stay in this browser.</small></div>
 </aside>
@@ -50,7 +64,26 @@
    <div class="quick"><button class="chip" data-prompt="Help me plan my day">Plan my day</button><button class="chip" data-prompt="Give me a gaming caption">Gaming caption</button><button class="chip" data-prompt="Help me debug my code">Debug code</button><button class="chip" data-prompt="What should I work on next?">Next move</button></div>
   </article>
   
-  <article class="card full" id="games">
+
+  <article class="card full" id="smartHome">
+   <div class="card-head"><div><h2>⌁ Smart Home</h2><p class="tiny">A customizable browser-based device control center.</p></div><span class="pill">Experimental</span></div>
+   <div class="smart-hero"><div><h3>Connect nearby Bluetooth devices</h3><p>Choose a device using your browser's Bluetooth permission prompt. No companion app or Home Assistant required.</p></div><div class="smart-actions"><button class="btn good" id="btConnect">＋ Add Bluetooth device</button><button class="btn secondary" id="btDisconnect" disabled>Disconnect</button></div></div>
+   <div class="card-head"><strong>Bluetooth connection</strong><span class="smart-status off" id="btStatus">Not connected</span></div>
+   <div id="btDevice" class="device-tile"><span class="device-icon">ᛒ</span><strong>No Bluetooth device selected</strong><p>Tap “Add Bluetooth device” and select a compatible BLE device. The browser will only show devices that it is allowed to access.</p></div>
+   <div class="card-head" style="margin-top:18px"><strong>Device services and controls</strong><span class="tiny" id="btServiceCount">Waiting for a device</span></div>
+   <div id="btServices" class="service-list"><p class="tiny">After connecting, supported GATT services and characteristics will appear here. You can read values, subscribe to notifications, and write values when the device exposes those operations.</p></div>
+   <div class="card-head" style="margin-top:20px"><strong>Other device categories</strong><span class="tiny">Integration support varies</span></div>
+   <div class="device-grid">
+    <div class="device-tile"><span class="device-icon">📺</span><strong>Smart TVs</strong><p>TV control requires a brand-supported local API, pairing flow, or vendor bridge. A normal website cannot discover/control every TV automatically.</p></div>
+    <div class="device-tile"><span class="device-icon">💡</span><strong>Wi-Fi / RGB lights</strong><p>Some lights expose local HTTP or WebSocket APIs. Add brand-specific integrations as their protocol becomes known.</p></div>
+    <div class="device-tile"><span class="device-icon">🔌</span><strong>Plugs & appliances</strong><p>Network-connected devices need a compatible API or hub. Browser-only universal control is not available.</p></div>
+    <div class="device-tile"><span class="device-icon">🔊</span><strong>Speakers & media</strong><p>Control depends on supported Bluetooth audio or a device-specific network interface.</p></div>
+    <div class="device-tile"><span class="device-icon">📡</span><strong>IR devices</strong><p>Infrared requires hardware with an IR transmitter; ordinary Android phones and browsers cannot transmit IR by themselves.</p></div>
+    <div class="device-tile"><span class="device-icon">⚙️</span><strong>Custom integrations</strong><p>We can add more device protocols over time without changing the overall dashboard.</p></div>
+   </div>
+   <p class="tiny" style="margin-top:14px">Bluetooth note: Web Bluetooth works only in supported browsers on secure pages (HTTPS or localhost), and primarily with Bluetooth Low Energy (GATT). It does not provide unrestricted Bluetooth scanning or universal TV/LED control.</p>
+  </article>
+\n  <article class="card full" id="games">
    <div class="card-head"><div><h2>🎮 Game library</h2><p class="tiny">Free HTML games from the Offline HTML Games Pack. Tap a game to play.</p></div><span class="pill">10 games · Free</span></div>
    <div class="game-tools"><input class="field" id="gameSearch" type="search" placeholder="Search games…" aria-label="Search games"><select class="field" id="gameCategory" aria-label="Filter games"><option value="all">All games</option><option value="arcade">Arcade</option><option value="puzzle">Puzzle</option><option value="action">Action</option><option value="casual">Casual</option></select></div>
    <div class="games-grid" id="gamesGrid"></div>
@@ -109,5 +142,47 @@ $('testAI').onclick=()=>{const u=$('aiUrl').value.trim();if(!u)return alert('Ent
 $('aiUrl').value=localStorage.getItem('silentplays_ai_url')||'';$('aiModel').value=localStorage.getItem('silentplays_ai_model')||'';$('aiStatus').textContent=$('aiUrl').value?'Local AI configured':'Offline helper';
 $('mediaFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),v=$('mediaPreview');v.innerHTML='';const el=document.createElement(f.type.startsWith('video/')?'video':'img');el.className='preview';if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true}else el.alt='Selected media preview';el.src=url;v.append(el)};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x===b));$('sidebar').classList.remove('open')});$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
-renderGames();addBubble('Welcome to your game hub. Browse the free games below, or ask me for help.');
+
+/* Browser Bluetooth Low Energy controller */
+let btDevice=null,btServer=null,btDisconnectHandler=null;
+const btStatus=$('btStatus'),btServices=$('btServices');
+function setBtStatus(label,on){btStatus.textContent=label;btStatus.classList.toggle('off',!on);$('btDisconnect').disabled=!on}
+function bytesToHex(value){return Array.from(new Uint8Array(value.buffer||value)).map(v=>v.toString(16).padStart(2,'0')).join(' ')}
+function showBtValue(out,value){out.textContent=value}
+function safeText(value){try{return new TextDecoder().decode(value)}catch{return bytesToHex(value)}}
+async function refreshBtServices(){
+ btServices.innerHTML='';let services;
+ try{services=await btServer.getPrimaryServices()}catch(e){btServices.textContent='Could not list services: '+e.message;return}
+ $('btServiceCount').textContent=services.length+' service(s)';
+ for(const service of services){
+  const box=document.createElement('details');box.className='service-box';const sum=document.createElement('summary');sum.textContent='Service '+service.uuid;box.append(sum);
+  try{
+   const chars=await service.getCharacteristics();
+   for(const ch of chars){
+    const row=document.createElement('div');row.className='char-row';
+    const info=document.createElement('div');const name=document.createElement('strong');name.textContent=ch.uuid;const props=document.createElement('small');props.textContent=Object.entries(ch.properties).filter(x=>x[1]).map(x=>x[0]).join(' · ')||'No exposed properties';const value=document.createElement('small');value.textContent='Value: not read';info.append(name,props,value);
+    const actions=document.createElement('div');actions.className='char-actions';
+    if(ch.properties.read){const b=document.createElement('button');b.className='btn secondary';b.textContent='Read';b.onclick=async()=>{try{const v=await ch.readValue();showBtValue(value,'Value: '+safeText(v)+' [hex: '+bytesToHex(v)+']')}catch(e){showBtValue(value,'Read failed: '+e.message)}};actions.append(b)}
+    if(ch.properties.notify||ch.properties.indicate){const b=document.createElement('button');b.className='btn secondary';b.textContent='Notify';b.onclick=async()=>{try{await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',e=>showBtValue(value,'Notify: '+safeText(e.target.value)+' [hex: '+bytesToHex(e.target.value)+']'));b.textContent='Listening'}catch(e){showBtValue(value,'Notify failed: '+e.message)}};actions.append(b)}
+    if(ch.properties.write||ch.properties.writeWithoutResponse){const input=document.createElement('input');input.className='field';input.placeholder='Text to send';input.style.maxWidth='150px';const b=document.createElement('button');b.className='btn';b.textContent='Write';b.onclick=async()=>{try{const data=new TextEncoder().encode(input.value);if(ch.properties.write)await ch.writeValue(data);else await ch.writeValueWithoutResponse(data);showBtValue(value,'Write sent: '+input.value)}catch(e){showBtValue(value,'Write failed: '+e.message)}};actions.append(input,b)}
+    row.append(info,actions);box.append(row);
+   }
+  }catch(e){const err=document.createElement('p');err.className='tiny';err.textContent='Could not read characteristics: '+e.message;box.append(err)}
+  btServices.append(box);
+ }
+ if(!services.length)btServices.textContent='No GATT services were exposed by this device.';
+}
+async function connectBluetooth(){
+ if(!navigator.bluetooth){alert('Web Bluetooth is not available in this browser. Try Chrome on Android and open the site over HTTPS.');return}
+ try{
+  const device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['battery_service','device_information','generic_access','generic_attribute']});
+  btDevice=device;device.addEventListener('gattserverdisconnected',()=>{btServer=null;setBtStatus('Disconnected',false);$('btDevice').querySelector('p').textContent='The Bluetooth connection was closed.'});
+  setBtStatus('Connecting…',false);$('btDevice').innerHTML='<span class="device-icon">ᛒ</span><strong></strong><p>Connecting…</p>';$('btDevice').querySelector('strong').textContent=device.name||'Unnamed Bluetooth device';
+  btServer=await device.gatt.connect();setBtStatus('Connected',true);$('btDevice').querySelector('p').textContent='Connected. Browse the GATT services below.';localStorage.setItem('silentplays_last_bt_name',device.name||'Bluetooth device');await refreshBtServices();
+ }catch(e){setBtStatus('Not connected',false);if(e.name!=='NotFoundError')alert('Bluetooth connection failed: '+e.message)}
+}
+$('btConnect').addEventListener('click',connectBluetooth);
+$('btDisconnect').addEventListener('click',()=>{if(btDevice?.gatt?.connected)btDevice.gatt.disconnect();btServer=null;setBtStatus('Disconnected',false)});
+if(localStorage.getItem('silentplays_last_bt_name'))$('btDevice').querySelector('p').textContent='Previously used: '+localStorage.getItem('silentplays_last_bt_name')+'. Reconnect with the button above.';
+\nrenderGames();addBubble('Welcome to your game hub. Browse the free games below, or ask me for help.');
 </script></body></html>
